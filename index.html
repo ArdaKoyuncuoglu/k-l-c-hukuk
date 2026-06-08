@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kılıç Hukuk Bürosu | Av. — Üsküdar, İstanbul</title>
+    <meta name="description" content="Üsküdar'da profesyonel hukuki danışmanlık. 7/24 randevu sistemi. Kılıç Hukuk Bürosu yanınızda.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy:#0D1B35; --navy2:#162444; --navy3:#1E2F50;
+            --gold:#C9A84C; --gold2:#E2C06E;
+            --cream:#F5F0E6; --cream2:#EDE5D4;
+            --white:#FFFFFF; --gray:#8A8F9C; --text:#2C3347;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+
+        /* NAVBAR */
+        nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(13,27,53,0.97);backdrop-filter:blur(16px);display:flex;justify-content:space-between;align-items:center;padding:0 72px;height:76px;border-bottom:1px solid rgba(201,168,76,0.12);transition:all 0.3s;}
+        .logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+        .logo-icon{width:42px;height:42px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;}
+        .logo-text .l1{font-family:'DM Serif Display',serif;font-size:17px;letter-spacing:1px;display:block;color:var(--white);}
+        .logo-text .l2{font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;display:block;margin-top:2px;}
+        .nav-links{display:flex;align-items:center;gap:36px;}
+        .nav-links a{color:rgba(255,255,255,0.75);font-size:13px;letter-spacing:0.8px;text-transform:uppercase;text-decoration:none;font-weight:500;transition:color 0.2s;}
+        .nav-links a:hover{color:var(--gold);}
+        .nav-cta{background:var(--gold)!important;color:var(--navy)!important;padding:11px 28px;font-weight:600!important;letter-spacing:0.5px!important;}
+        .nav-cta:hover{background:var(--gold2)!important;}
+        .nav-wa{display:flex;align-items:center;gap:8px;color:#25D366!important;text-decoration:none;font-size:13px;font-weight:600;}
+
+        /* HERO */
+        .hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;padding:120px 72px 80px;position:relative;overflow:hidden;}
+        .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1400&q=80') right center/55% no-repeat;opacity:0.18;}
+        .hero-bg2{position:absolute;inset:0;background:linear-gradient(to right,var(--navy) 45%,transparent 100%);}
+        .hero-scales{position:absolute;right:5%;top:50%;transform:translateY(-50%);opacity:0.06;font-size:480px;line-height:1;color:var(--gold);user-select:none;pointer-events:none;}
+        .hero-content{position:relative;z-index:2;max-width:720px;}
+        .hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);color:var(--gold);padding:8px 18px;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:32px;}
+        .hero h1{font-family:'DM Serif Display',serif;font-size:80px;color:var(--white);line-height:1.0;margin-bottom:12px;}
+        .hero h1 .gold{color:var(--gold);font-style:italic;}
+        .hero-sub{font-family:'DM Serif Display',serif;font-style:italic;font-size:32px;color:rgba(255,255,255,0.5);margin-bottom:28px;}
+        .hero-desc{font-size:16px;color:rgba(255,255,255,0.55);line-height:1.9;max-width:500px;margin-bottom:48px;font-weight:300;}
+        .hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px;}
+        .btn-gold{background:var(--gold);color:var(--navy);padding:17px 40px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:background 0.2s,transform 0.2s;}
+        .btn-gold:hover{background:var(--gold2);transform:translateX(4px);}
+        .btn-outline{background:transparent;color:rgba(255,255,255,0.7);padding:17px 40px;font-size:13px;font-weight:500;letter-spacing:1px;text-decoration:none;border:1px solid rgba(255,255,255,0.2);display:inline-flex;align-items:center;gap:10px;transition:all 0.2s;}
+        .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+        .hero-stats{display:flex;gap:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.07);}
+        .hs-num{font-family:'DM Serif Display',serif;font-size:48px;color:var(--gold);line-height:1;}
+        .hs-lbl{font-size:12px;color:rgba(255,255,255,0.4);margin-top:6px;letter-spacing:0.5px;}
+
+        /* SECTIONS */
+        .sec-eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:16px;}
+        .sec-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+        h2.sec-h{font-family:'DM Serif Display',serif;font-size:52px;color:var(--navy);margin-bottom:14px;line-height:1.1;}
+        h2.sec-h.w{color:var(--white);}
+        .sec-p{font-size:16px;color:var(--gray);line-height:1.8;max-width:540px;font-weight:300;}
+        .sec-p.w{color:rgba(255,255,255,0.5);}
+
+        /* ALANLAR */
+        .alanlar{background:var(--cream);padding:120px 72px;}
+        .alanlar-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;flex-wrap:wrap;gap:20px;}
+        .alanlar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1400px;margin:0 auto;}
+        .alan-kart{background:var(--white);padding:40px 36px;border:1px solid rgba(0,0,0,0.06);position:relative;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;cursor:pointer;}
+        .alan-kart:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(13,27,53,0.12);border-color:rgba(201,168,76,0.3);}
+        .alan-no{position:absolute;top:20px;right:24px;font-family:'DM Serif Display',serif;font-size:40px;color:rgba(0,0,0,0.04);font-weight:700;}
+        .alan-ico{width:52px;height:52px;background:var(--cream);border-radius:4px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
+        .alan-ico svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+        .alan-kart h3{font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);margin-bottom:12px;}
+        .alan-kart p{font-size:14px;color:var(--gray);line-height:1.8;font-weight:300;}
+        .alan-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;text-decoration:none;margin-top:24px;transition:gap 0.2s;cursor:pointer;border:none;background:none;font-family:'Inter',sans-serif;}
+        .alan-link:hover{gap:14px;}
+        .alan-cta{background:var(--navy);padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;}
+        .alan-cta h3{font-family:'DM Serif Display',serif;font-size:28px;color:var(--white);margin-bottom:16px;}
+        .alan-cta p{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.8;margin-bottom:32px;}
+        .btn-gold-sm{background:var(--gold);color:var(--navy);padding:14px 28px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;transition:background 0.2s;cursor:pointer;border:none;font-family:'Inter',sans-serif;}
+        .btn-gold-sm:hover{background:var(--gold2);}
+
+        /* VİZYON */
+        .vizyon{padding:120px 72px;background:var(--white);}
+        .vizyon-inner{max-width:1400px;margin:0 auto;}
+        .vizyon-top{max-width:720px;margin-bottom:72px;}
+        .vizyon-quote{border-left:3px solid var(--gold);padding-left:28px;margin:48px 0;}
+        .vizyon-quote p{font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;color:var(--navy);line-height:1.5;}
+        .vizyon-quote cite{display:block;font-size:13px;color:var(--gold);margin-top:12px;font-style:normal;letter-spacing:1px;}
+        .degerler-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+        .deger-kart{padding:36px 28px;border:1px solid #EBEBEB;transition:border-color 0.2s,box-shadow 0.2s;}
+        .deger-kart:hover{border-color:var(--gold);box-shadow:0 8px 30px rgba(0,0,0,0.06);}
+        .deger-no{font-family:'DM Serif Display',serif;font-size:13px;color:var(--gold);margin-bottom:16px;letter-spacing:1px;}
+        .deger-ico{margin-bottom:20px;}
+        .deger-ico svg{width:32px;height:32px;stroke:var(--navy);fill:none;stroke-width:1.5;}
+        .deger-kart h4{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:10px;}
+        .deger-kart p{font-size:13px;color:var(--gray);line-height:1.8;font-weight:300;}
+
+        /* AVUKAT */
+        .avukat-sec{background:var(--navy);padding:120px 72px;}
+        .avukat-inner{max-width:1400px;margin:0 auto;}
+        .avukat-header{text-align:center;margin-bottom:72px;}
+        .avukat-header p{font-size:16px;color:rgba(255,255,255,0.5);max-width:640px;margin:16px auto 0;line-height:1.8;font-weight:300;}
+        .avukat-kart{max-width:700px;margin:0 auto;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);padding:52px;}
+        .avukat-top{display:flex;align-items:center;gap:20px;margin-bottom:28px;}
+        .av-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);font-weight:700;flex-shrink:0;}
+        .av-unvan{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:600;}
+        .av-isim{font-family:'DM Serif Display',serif;font-size:28px;color:var(--white);margin-top:4px;}
+        .av-baro{font-size:13px;color:rgba(255,255,255,0.4);margin-top:6px;}
+        .av-divider{width:40px;height:1px;background:var(--gold);margin:24px 0;}
+        .avukat-kart p{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.9;font-weight:300;}
+
+        /* MAKALELER */
+        .makaleler{padding:120px 72px;background:var(--cream);}
+        .makaleler-inner{max-width:1400px;margin:0 auto;}
+        .makaleler-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:20px;}
+        .tum-link{display:flex;align-items:center;gap:8px;color:var(--navy);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:color 0.2s;cursor:pointer;}
+        .tum-link:hover{color:var(--gold);}
+        .makaleler-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+        .makale-kart{background:var(--white);transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;}
+        .makale-kart:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.1);}
+        .makale-img{width:100%;height:220px;overflow:hidden;position:relative;}
+        .makale-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s;}
+        .makale-kart:hover .makale-img img{transform:scale(1.05);}
+        .makale-tag{position:absolute;top:16px;left:16px;background:rgba(13,27,53,0.85);backdrop-filter:blur(8px);color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;padding:5px 12px;display:flex;align-items:center;gap:6px;}
+        .makale-body{padding:32px 28px;}
+        .makale-kart h3{font-size:17px;font-weight:600;color:var(--navy);margin-bottom:10px;line-height:1.4;}
+        .makale-kart p{font-size:13px;color:var(--gray);line-height:1.8;font-weight:300;}
+        .makale-meta{display:flex;align-items:center;gap:20px;margin-top:24px;padding-top:20px;border-top:1px solid #F0F0F0;}
+        .makale-tarih{font-size:12px;color:var(--gray);}
+        .makale-sure{font-size:12px;color:var(--gray);}
+        .makale-av{display:flex;align-items:center;gap:8px;margin-left:auto;}
+        .makale-av-ico{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--navy);}
+        .makale-av-isim{font-size:12px;color:var(--gray);}
+
+        /* CTA */
+        .cta-band{background:var(--navy2);padding:80px 72px;}
+        .cta-inner{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;}
+        .cta-left .eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:12px;}
+        .cta-left h2{font-family:'DM Serif Display',serif;font-size:44px;color:var(--white);line-height:1.1;}
+        .cta-left p{font-size:15px;color:rgba(255,255,255,0.5);margin-top:12px;max-width:500px;line-height:1.8;font-weight:300;}
+        .cta-btns{display:flex;gap:16px;flex-wrap:wrap;}
+        .btn-wa{background:#25D366;color:var(--white);padding:17px 32px;font-size:13px;font-weight:700;letter-spacing:0.5px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:background 0.2s;}
+        .btn-wa:hover{background:#1fba57;}
+        .btn-call{background:transparent;color:var(--white);padding:17px 32px;font-size:13px;font-weight:500;letter-spacing:0.5px;text-decoration:none;border:1px solid rgba(255,255,255,0.25);display:inline-flex;align-items:center;gap:10px;transition:all 0.2s;}
+        .btn-call:hover{border-color:var(--gold);color:var(--gold);}
+
+        /* İLETİŞİM */
+        .iletisim{display:grid;grid-template-columns:1fr 1fr;}
+        .iletisim-sol{background:var(--navy);padding:100px 72px;display:flex;flex-direction:column;justify-content:center;}
+        .iletisim-sol h2{font-family:'DM Serif Display',serif;font-size:48px;color:var(--white);margin-bottom:14px;}
+        .iletisim-sol>p{font-size:15px;color:rgba(255,255,255,0.45);line-height:1.8;margin-bottom:48px;font-weight:300;}
+        .c-item{display:flex;align-items:flex-start;gap:18px;margin-bottom:28px;}
+        .c-ico{width:48px;height:48px;border:1px solid rgba(201,168,76,0.25);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+        .c-lbl{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:600;}
+        .c-val{font-size:14px;color:rgba(255,255,255,0.7);margin-top:6px;line-height:1.7;}
+        .c-val a{color:rgba(255,255,255,0.7);text-decoration:none;}
+        .c-val a:hover{color:var(--gold);}
+        .wa-btn-big{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:var(--white);padding:16px 32px;font-size:14px;font-weight:700;text-decoration:none;margin-top:36px;transition:background 0.2s;}
+        .wa-btn-big:hover{background:#1fba57;}
+        .saat-tablo{margin-top:36px;}
+        .saat-r{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:14px;}
+        .saat-r .g{color:rgba(255,255,255,0.45);}
+        .saat-r .s{color:var(--gold);font-weight:500;}
+        .live{display:flex;align-items:center;gap:6px;}
+        .live-dot{width:8px;height:8px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite;}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+        .iletisim-sag{background:var(--cream);padding:100px 72px;display:flex;flex-direction:column;justify-content:center;}
+        .iletisim-sag h3{font-family:'DM Serif Display',serif;font-size:36px;color:var(--navy);margin-bottom:36px;}
+        .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+        .f-g{margin-bottom:16px;}
+        .f-g label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);font-weight:600;margin-bottom:8px;}
+        .f-g input,.f-g select,.f-g textarea{width:100%;padding:14px 18px;border:1px solid #DDDBD6;background:var(--white);font-size:14px;font-family:'Inter',sans-serif;color:var(--navy);outline:none;transition:border-color 0.2s;}
+        .f-g input:focus,.f-g select:focus,.f-g textarea:focus{border-color:var(--gold);}
+        .f-g textarea{min-height:120px;resize:vertical;}
+        .f-submit{width:100%;background:var(--navy);color:var(--white);border:none;padding:18px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;margin-top:8px;transition:background 0.2s;}
+        .f-submit:hover{background:var(--gold);color:var(--navy);}
+        .f-note{font-size:12px;color:var(--gray);text-align:center;margin-top:12px;}
+
+        /* HARİTA */
+        .harita iframe{display:block;width:100%;height:420px;border:none;}
+
+        /* FOOTER */
+        footer{background:#080E1D;padding:80px 72px 36px;}
+        .footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:60px;max-width:1400px;margin:0 auto;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.06);}
+        .f-brand p{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.9;margin-top:18px;max-width:300px;font-weight:300;}
+        .f-col h4{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:24px;}
+        .f-col a{display:block;font-size:14px;color:rgba(255,255,255,0.4);text-decoration:none;margin-bottom:13px;font-weight:300;transition:color 0.2s;cursor:pointer;}
+        .f-col a:hover{color:var(--white);}
+        .f-bottom{max-width:1400px;margin:36px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+        .f-bottom p{font-size:12px;color:rgba(255,255,255,0.2);}
+        .f-yasal{display:flex;gap:24px;}
+        .f-yasal a{font-size:12px;color:rgba(255,255,255,0.2);text-decoration:none;cursor:pointer;}
+        .f-yasal a:hover{color:var(--gold);}
+
+        /* WA FLOAT */
+        .wa-float{position:fixed;bottom:32px;right:32px;z-index:999;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(37,211,102,0.4);text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;animation:bounce 3s ease infinite;}
+        .wa-float:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(37,211,102,0.6);}
+        @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+        .wa-float svg{width:28px;height:28px;fill:white;}
+        .wa-tooltip{position:absolute;right:72px;top:50%;transform:translateY(-50%);background:var(--navy);color:white;font-size:13px;font-weight:500;padding:8px 16px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.2s;}
+        .wa-float:hover .wa-tooltip{opacity:1;}
+
+        /* MODAL */
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+        .modal-overlay.active{opacity:1;pointer-events:all;}
+        .modal{background:var(--white);max-width:680px;width:100%;max-height:90vh;overflow-y:auto;position:relative;}
+        .modal-header{background:var(--navy);padding:40px 48px 32px;}
+        .modal-header .m-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px;}
+        .modal-header h3{font-family:'DM Serif Display',serif;font-size:36px;color:var(--white);}
+        .modal-body{padding:40px 48px;}
+        .modal-body p{font-size:15px;color:#555;line-height:1.9;margin-bottom:16px;font-weight:300;}
+        .modal-body h4{font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);margin:28px 0 12px;}
+        .modal-body ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+        .modal-body ul li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#555;font-weight:300;}
+        .modal-body ul li::before{content:'→';color:var(--gold);font-weight:700;flex-shrink:0;}
+        .modal-close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,0.1);border:none;color:white;width:36px;height:36px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+        .modal-close:hover{background:rgba(255,255,255,0.2);}
+        .modal-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:28px;border-top:1px solid #eee;}
+
+        /* YASAL SAYFALAR MODALi */
+        .legal-modal .modal-header{background:var(--navy2);}
+        .legal-modal .modal-body{padding:40px 48px;}
+        .legal-modal .modal-body h4{font-size:18px;margin:24px 0 8px;}
+        .legal-modal .modal-body p{font-size:14px;margin-bottom:12px;}
+
+        /* ANİMASYON */
+        .reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+        .reveal.visible{opacity:1;transform:translateY(0);}
+
+        /* MOBİL */
+        @media(max-width:1024px){
+            nav{padding:0 24px;}
+            .nav-links{display:none;}
+            .hero{padding:100px 28px 60px;}
+            .hero h1{font-size:48px;}
+            .alanlar,.vizyon,.makaleler,.avukat-sec{padding:72px 28px;}
+            .alanlar-grid,.makaleler-grid{grid-template-columns:1fr;}
+            .degerler-grid{grid-template-columns:1fr 1fr;}
+            .cta-band{padding:60px 28px;}
+            .cta-inner{flex-direction:column;text-align:center;}
+            .iletisim{grid-template-columns:1fr;}
+            .iletisim-sol,.iletisim-sag{padding:60px 28px;}
+            .f-row{grid-template-columns:1fr;}
+            footer{padding:60px 28px 28px;}
+            .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
+            .f-bottom{flex-direction:column;text-align:center;}
+            .modal{max-height:95vh;}
+            .modal-header{padding:28px 28px 24px;}
+            .modal-body{padding:28px;}
+            .modal-cta{flex-direction:column;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/905464099333?text=Merhaba%2C%20hukuki%20dan%C4%B1%C5%9Fmanl%C4%B1k%20almak%20istiyorum." class="wa-float" target="_blank" rel="noopener">
+    <div class="wa-tooltip">WhatsApp ile Ulaşın</div>
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- MODALLER: HİZMET DETAYLARI -->
+<div class="modal-overlay" id="modal-ceza">
+    <div class="modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModal('modal-ceza')">✕</button>
+            <div class="m-tag">⚖ Çalışma Alanı</div>
+            <h3>Ceza Hukuku</h3>
+        </div>
+        <div class="modal-body">
+            <p>Ceza hukuku, devlet ile birey arasındaki en kritik ilişkiyi düzenleyen hukuk dalıdır. Kılıç Hukuk Bürosu olarak ceza davalarının her aşamasında yanınızdayız.</p>
+            <h4>Hizmet Kapsamımız</h4>
+            <ul>
+                <li>Gözaltı ve tutukluluk süreçlerinde hukuki temsil</li>
+                <li>Soruşturma aşamasında savunma hazırlığı</li>
+                <li>İfade verme sürecinde avukat eşliği</li>
+                <li>Duruşma süreçlerinde temsil</li>
+                <li>Ağır ceza davalarında savunma</li>
+                <li>Kanun yollarına başvuru (istinaf, temyiz)</li>
+                <li>Mağdur vekâleti ve şikâyet süreçleri</li>
+            </ul>
+            <h4>Neden Bizimle Çalışmalısınız?</h4>
+            <p>Ceza davalarında zaman çok kritiktir. Gözaltına alındığınız andan itibaren hukuki destek almanız, sürecin seyrini doğrudan etkiler. Tecrübeli ekibimiz 7/24 ulaşılabilirdir.</p>
+            <div class="modal-cta">
+                <a href="https://wa.me/905464099333?text=Ceza%20hukuku%20konusunda%20dan%C4%B1%C5%9Fmanl%C4%B1k%20almak%20istiyorum." target="_blank" class="btn-wa">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    WhatsApp Danışmanlık
+                </a>
+                <a href="tel:05464099333" class="btn-call" style="color:var(--navy);border-color:var(--navy);">📞 Hemen Ara</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-aile">
+    <div class="modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModal('modal-aile')">✕</button>
+            <div class="m-tag">⚖ Çalışma Alanı</div>
+            <h3>Aile Hukuku</h3>
+        </div>
+        <div class="modal-body">
+            <p>Aile hukuku davaları duygusal açıdan en zorlu süreçlerden biridir. Kılıç Hukuk Bürosu olarak hem hukuki hem insani boyutuyla her aşamada yanınızdayız.</p>
+            <h4>Hizmet Kapsamımız</h4>
+            <ul>
+                <li>Anlaşmalı ve çekişmeli boşanma davaları</li>
+                <li>Velayet ve kişisel ilişki düzenlenmesi</li>
+                <li>Nafaka (tedbir, yoksulluk, iştirak) davaları</li>
+                <li>Mal rejimi tasfiyesi ve mal paylaşımı</li>
+                <li>Aile içi şiddet — tedbir kararları</li>
+                <li>Evlilik sözleşmeleri ve öncesi danışmanlık</li>
+                <li>Tanıma ve tenfiz davaları</li>
+            </ul>
+            <h4>Boşanma Sürecinde Ne Yapmalısınız?</h4>
+            <p>Boşanma kararı aldıysanız ilk adım bir avukatla görüşmektir. Anlaşmalı boşanmada protokol hazırlamak, çekişmeli boşanmada ise delil toplama süreci kritik öneme sahiptir.</p>
+            <div class="modal-cta">
+                <a href="https://wa.me/905464099333?text=Aile%20hukuku%20konusunda%20dan%C4%B1%C5%9Fmanl%C4%B1k%20almak%20istiyorum." target="_blank" class="btn-wa"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp Danışmanlık</a>
+                <a href="tel:05464099333" class="btn-call" style="color:var(--navy);border-color:var(--navy);">📞 Hemen Ara</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-is">
+    <div class="modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModal('modal-is')">✕</button>
+            <div class="m-tag">⚖ Çalışma Alanı</div>
+            <h3>İş ve Sosyal Güvenlik Hukuku</h3>
+        </div>
+        <div class="modal-body">
+            <p>İş hukuku, hem işçi hem de işveren haklarını güvence altına alan kritik bir hukuk dalıdır. Kılıç Hukuk Bürosu her iki taraf için de uzman danışmanlık sunmaktadır.</p>
+            <h4>Hizmet Kapsamımız</h4>
+            <ul>
+                <li>Haksız fesih ve işe iade davaları</li>
+                <li>Kıdem ve ihbar tazminatı alacakları</li>
+                <li>Fazla mesai, yıllık izin ve diğer alacaklar</li>
+                <li>İş kazası ve meslek hastalığı davaları</li>
+                <li>Sosyal güvenlik uyuşmazlıkları</li>
+                <li>İş sözleşmesi hazırlanması ve danışmanlık</li>
+                <li>Toplu iş hukuku danışmanlığı</li>
+            </ul>
+            <h4>İşten Çıkarıldıysanız Ne Yapmalısınız?</h4>
+            <p>İş akdinizin feshedilmesinden itibaren 1 ay içinde iş mahkemesine başvurmanız gerekmektedir. Bu süreyi kaçırmamak için derhal hukuki destek alınız.</p>
+            <div class="modal-cta">
+                <a href="https://wa.me/905464099333?text=Is%20hukuku%20konusunda%20dan%C4%B1%C5%9Fmanl%C4%B1k%20almak%20istiyorum." target="_blank" class="btn-wa"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp Danışmanlık</a>
+                <a href="tel:05464099333" class="btn-call" style="color:var(--navy);border-color:var(--navy);">📞 Hemen Ara</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-gayrimenkul">
+    <div class="modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModal('modal-gayrimenkul')">✕</button>
+            <div class="m-tag">⚖ Çalışma Alanı</div>
+            <h3>Gayrimenkul Hukuku</h3>
+        </div>
+        <div class="modal-body">
+            <p>Gayrimenkul uyuşmazlıkları hem maddi hem hukuki açıdan son derece karmaşık olabilir. Kılıç Hukuk Bürosu bu alanda kapsamlı hizmet sunmaktadır.</p>
+            <h4>Hizmet Kapsamımız</h4>
+            <ul>
+                <li>Tapu iptali ve tescil davaları</li>
+                <li>Kira uyuşmazlıkları ve tahliye davaları</li>
+                <li>Ortaklığın giderilmesi (izale-i şüyu)</li>
+                <li>Kentsel dönüşüm hukuki danışmanlığı</li>
+                <li>Kat mülkiyeti ve kat irtifakı uyuşmazlıkları</li>
+                <li>Gayrimenkul sözleşmelerinin hazırlanması</li>
+                <li>El atmanın önlenmesi ve ecrimisil davaları</li>
+            </ul>
+            <div class="modal-cta">
+                <a href="https://wa.me/905464099333?text=Gayrimenkul%20hukuku%20konusunda%20dan%C4%B1%C5%9Fmanl%C4%B1k%20almak%20istiyorum." target="_blank" class="btn-wa"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp Danışmanlık</a>
+                <a href="tel:05464099333" class="btn-call" style="color:var(--navy);border-color:var(--navy);">📞 Hemen Ara</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-ticaret">
+    <div class="modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModal('modal-ticaret')">✕</button>
+            <div class="m-tag">⚖ Çalışma Alanı</div>
+            <h3>Ticaret Hukuku</h3>
+        </div>
+        <div class="modal-body">
+            <p>Ticari hayatın her aşamasında hukuki güvenceye ihtiyaç duyulur. Şirketlere ve girişimcilere kapsamlı ticaret hukuku danışmanlığı sunuyoruz.</p>
+            <h4>Hizmet Kapsamımız</h4>
+            <ul>
+                <li>Şirket kuruluşu ve tür değişikliği</li>
+                <li>Ticari sözleşmelerin hazırlanması ve müzakeresi</li>
+                <li>Ortaklık uyuşmazlıkları</li>
+                <li>Ticari alacak takibi ve icra süreçleri</li>
+                <li>Şirket birleşme ve devir işlemleri</li>
+                <li>Ticaret sicili uyuşmazlıkları</li>
+            </ul>
+            <div class="modal-cta">
+                <a href="https://wa.me/905464099333?text=Ticaret%20hukuku%20konusunda%20dan%C4%B1%C5%9Fmanl%C4%B1k%20almak%20istiyorum." target="_blank" class="btn-wa"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp Danışmanlık</a>
+                <a href="tel:05464099333" class="btn-call" style="color:var(--navy);border-color:var(--navy);">📞 Hemen Ara</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- YASAL MODALLER -->
+<div class="modal-overlay" id="modal-gizlilik">
+    <div class="modal legal-modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModal('modal-gizlilik')">✕</button>
+            <div class="m-tag">Yasal Belge</div>
+            <h3>Gizlilik Politikası</h3>
+        </div>
+        <div class="modal-body">
+            <p>Son güncelleme: Haziran 2026</p>
+            <h4>1. Kişisel Verilerin Toplanması</h4>
+            <p>Kılıç Hukuk Bürosu olarak, web sitemizi ziyaret ettiğinizde ve iletişim formunu doldurduğunuzda ad, soyad, telefon numarası ve e-posta adresiniz gibi kişisel verilerinizi topluyoruz.</p>
+            <h4>2. Verilerin Kullanımı</h4>
+            <p>Toplanan kişisel veriler yalnızca randevu oluşturma, hukuki danışmanlık hizmeti sunma ve sizinle iletişim kurma amacıyla kullanılmaktadır. Verileriniz üçüncü taraflarla paylaşılmamaktadır.</p>
+            <h4>3. Veri Güvenliği</h4>
+            <p>Kişisel verilerinizin güvenliği için gerekli teknik ve idari tedbirler alınmaktadır. Avukat-müvekkil ilişkisinin gerektirdiği gizlilik ilkesi tüm süreçlerde esas alınmaktadır.</p>
+            <h4>4. Çerezler</h4>
+            <p>Web sitemiz, kullanıcı deneyimini iyileştirmek amacıyla çerez kullanmaktadır. Tarayıcı ayarlarınızdan çerez kullanımını engelleyebilirsiniz.</p>
+            <h4>5. İletişim</h4>
+            <p>Gizlilik politikamız hakkında sorularınız için 0546 409 93 33 numaralı telefondan veya WhatsApp üzerinden bizimle iletişime geçebilirsiniz.</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-kvkk">
+    <div class="modal legal-modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModal('modal-kvkk')">✕</button>
+            <div class="m-tag">Yasal Belge</div>
+            <h3>KVKK Aydınlatma Metni</h3>
+        </div>
+        <div class="modal-body">
+            <p>6698 Sayılı Kişisel Verilerin Korunması Kanunu kapsamında hazırlanmıştır.</p>
+            <h4>Veri Sorumlusu</h4>
+            <p>Kılıç Hukuk Bürosu — Emaar Square Rezidans, Ünalan, Libadiye Cd. No:87/E, 34700 Üsküdar/İstanbul</p>
+            <h4>İşlenen Kişisel Veriler</h4>
+            <ul>
+                <li>Kimlik bilgileri (ad, soyad)</li>
+                <li>İletişim bilgileri (telefon, e-posta)</li>
+                <li>Hukuki talep ve dava bilgileri</li>
+                <li>İletişim kayıtları</li>
+            </ul>
+            <h4>Kişisel Verilerin İşlenme Amacı</h4>
+            <p>Toplanan kişisel veriler; hukuki danışmanlık hizmetinin sunulması, randevu yönetimi ve yasal yükümlülüklerin yerine getirilmesi amacıyla işlenmektedir.</p>
+            <h4>Haklarınız</h4>
+            <ul>
+                <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme</li>
+                <li>Kişisel verileriniz hakkında bilgi talep etme</li>
+                <li>Kişisel verilerinizin silinmesini talep etme</li>
+                <li>İşlenen verilerin eksik veya yanlış olması halinde düzeltilmesini isteme</li>
+            </ul>
+            <h4>İletişim</h4>
+            <p>KVKK kapsamındaki haklarınızı kullanmak için 0546 409 93 33 numaralı telefondan bizimle iletişime geçebilirsiniz.</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-cerez">
+    <div class="modal legal-modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModal('modal-cerez')">✕</button>
+            <div class="m-tag">Yasal Belge</div>
+            <h3>Çerez Politikası</h3>
+        </div>
+        <div class="modal-body">
+            <h4>Çerez Nedir?</h4>
+            <p>Çerezler, web sitemizi ziyaret ettiğinizde tarayıcınıza yerleştirilen küçük metin dosyalarıdır. Web sitemizin daha iyi çalışması için kullanılmaktadır.</p>
+            <h4>Kullandığımız Çerez Türleri</h4>
+            <ul>
+                <li>Zorunlu çerezler: Sitenin düzgün çalışması için gereklidir</li>
+                <li>Performans çerezleri: Site kullanımını analiz etmek için kullanılır</li>
+                <li>Fonksiyonel çerezler: Tercihlerinizi hatırlamak için kullanılır</li>
+            </ul>
+            <h4>Çerezleri Nasıl Kontrol Edebilirsiniz?</h4>
+            <p>Tarayıcınızın ayarlar bölümünden çerezleri engelleyebilir veya silebilirsiniz. Ancak bu durumda sitenin bazı özellikleri düzgün çalışmayabilir.</p>
+        </div>
+    </div>
+</div>
+
+<!-- MAKALE MODALLERİ -->
+<div class="modal-overlay" id="modal-makale1">
+    <div class="modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModal('modal-makale1')">✕</button>
+            <div class="m-tag">⚖ İş Hukuku</div>
+            <h3>Haksız İşten Çıkarmada Tazminat Hakları</h3>
+        </div>
+        <div class="modal-body">
+            <p>İş akdi haksız biçimde feshedilen çalışanın birden fazla hukuki yolu mevcuttur. Bu haklarınızı bilmek ve zamanında kullanmak kritik önem taşımaktadır.</p>
+            <h4>Kıdem Tazminatı</h4>
+            <p>En az 1 yıl çalışmış olan işçi, iş akdi işveren tarafından haksız feshedilirse kıdem tazminatına hak kazanır. Her tam yıl için 30 günlük brüt ücret üzerinden hesaplanır.</p>
+            <h4>İhbar Tazminatı</h4>
+            <p>İşveren, iş akdini yasal ihbar süresi önceden bildirmeden feshederse ihbar tazminatı ödemek zorundadır. Çalışma süresi 3 yılı aşıyorsa bu süre 8 haftadır.</p>
+            <h4>İşe İade Davası</h4>
+            <p>30 veya daha fazla işçi çalıştıran işyerlerinde en az 6 ay kıdemi olan işçi, geçerli sebep gösterilmeden işten çıkarılırsa işe iade davası açabilir. Bu dava için fesih tarihinden itibaren 1 aylık hak düşürücü süre mevcuttur.</p>
+            <h4>Başvuru Süresi</h4>
+            <p>İşe iade davası için 1 ay, diğer tazminat alacakları için genel zamanaşımı süresi olan 5 yıl (2017 sonrası için) geçerlidir.</p>
+            <div class="modal-cta">
+                <a href="https://wa.me/905464099333?text=Is%20hukuku%20konusunda%20dan%C4%B1%C5%9Fmanl%C4%B1k%20almak%20istiyorum." target="_blank" class="btn-wa"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp Danışmanlık</a>
+                <a href="tel:05464099333" class="btn-call" style="color:var(--navy);border-color:var(--navy);">📞 Hemen Ara</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <a href="#" class="logo">
+        <div class="logo-icon">⚖</div>
+        <div class="logo-text">
+            <span class="l1">KILIÇ HUKUK</span>
+            <span class="l2">Avukatlık Bürosu</span>
+        </div>
+    </a>
+    <div class="nav-links">
+        <a href="#alanlar">Çalışma Alanları</a>
+        <a href="#vizyon">Hakkımızda</a>
+        <a href="#avukat">Avukatımız</a>
+        <a href="#makaleler">Makaleler</a>
+        <a href="#iletisim">İletişim</a>
+        <a href="#iletisim" class="nav-cta">Randevu Al</a>
+    </div>
+    <a href="https://wa.me/905464099333" target="_blank" class="nav-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+    </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div><div class="hero-bg2"></div>
+    <div class="hero-scales">⚖</div>
+    <div class="hero-content">
+        <div class="hero-badge">— Kılıç Hukuk Bürosu · Üsküdar, İstanbul</div>
+        <h1>Hukuki Süreçlerinizde</h1>
+        <div class="hero-sub">Stratejik ve <span class="gold">Güvenilir Temsil</span></div>
+        <p class="hero-desc">Kılıç Hukuk Bürosu, müvekkillerine farklı hukuki süreçlerde özenli, şeffaf ve stratejik hukuki destek sunmaktadır. 7/24 randevu sistemiyle her an yanınızdayız.</p>
+        <div class="hero-btns">
+            <a href="#iletisim" class="btn-gold">Randevu Al →</a>
+            <a href="#alanlar" class="btn-outline">Çalışma Alanları</a>
+        </div>
+        <div class="hero-stats">
+            <div><div class="hs-num">500+</div><div class="hs-lbl">Başarılı Dava</div></div>
+            <div><div class="hs-num">10+</div><div class="hs-lbl">Yıl Deneyim</div></div>
+            <div><div class="hs-num">7/24</div><div class="hs-lbl">Randevu Sistemi</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ÇALIŞMA ALANLARI -->
+<section class="alanlar" id="alanlar">
+    <div style="max-width:1400px;margin:0 auto;">
+        <div class="alanlar-header reveal">
+            <div>
+                <div class="sec-eyebrow">Çalışma Alanları</div>
+                <h2 class="sec-h">Çalışma Alanlarımız</h2>
+                <p class="sec-p">Farklı hukuki alanlarda müvekkillerin ihtiyaçlarına uygun danışmanlık ve temsil hizmetleri sunulmaktadır.</p>
+            </div>
+        </div>
+        <div class="alanlar-grid">
+            <div class="alan-kart reveal" onclick="openModal('modal-ceza')">
+                <div class="alan-no">01</div>
+                <div class="alan-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                <h3>Ceza Hukuku</h3>
+                <p>Soruşturma ve kovuşturma süreçlerinde savunma, ifade işlemleri ve ceza yargılamasına ilişkin hukuki destek.</p>
+                <button class="alan-link" onclick="event.stopPropagation();openModal('modal-ceza')">Detaylı Bilgi →</button>
+            </div>
+            <div class="alan-kart reveal" onclick="openModal('modal-aile')">
+                <div class="alan-no">02</div>
+                <div class="alan-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+                <h3>Aile Hukuku</h3>
+                <p>Boşanma, velayet, nafaka ve mal rejimi uyuşmazlıklarında özenli ve müvekkil odaklı hukuki temsil.</p>
+                <button class="alan-link" onclick="event.stopPropagation();openModal('modal-aile')">Detaylı Bilgi →</button>
+            </div>
+            <div class="alan-kart reveal" onclick="openModal('modal-is')">
+                <div class="alan-no">03</div>
+                <div class="alan-ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+                <h3>İş ve Sosyal Güvenlik</h3>
+                <p>İşe iade, kıdem tazminatı, iş kazası ve sosyal güvenlik davalarında işçi ve işveren danışmanlığı.</p>
+                <button class="alan-link" onclick="event.stopPropagation();openModal('modal-is')">Detaylı Bilgi →</button>
+            </div>
+            <div class="alan-kart reveal" onclick="openModal('modal-gayrimenkul')">
+                <div class="alan-no">04</div>
+                <div class="alan-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+                <h3>Gayrimenkul Hukuku</h3>
+                <p>Tapu iptali, kira uyuşmazlıkları, ortaklığın giderilmesi ve gayrimenkul sözleşme süreçleri.</p>
+                <button class="alan-link" onclick="event.stopPropagation();openModal('modal-gayrimenkul')">Detaylı Bilgi →</button>
+            </div>
+            <div class="alan-kart reveal" onclick="openModal('modal-ticaret')">
+                <div class="alan-no">05</div>
+                <div class="alan-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+                <h3>Ticaret Hukuku</h3>
+                <p>Şirket kuruluşu, ticari sözleşmeler, ortaklık uyuşmazlıkları ve ticari alacak takibi.</p>
+                <button class="alan-link" onclick="event.stopPropagation();openModal('modal-ticaret')">Detaylı Bilgi →</button>
+            </div>
+            <div class="alan-cta reveal">
+                <div>
+                    <h3>Alanınızı Bulamadınız mı?</h3>
+                    <p>Hukuki durumunuza ilişkin değerlendirme almak için bizimle iletişime geçin.</p>
+                </div>
+                <button class="btn-gold-sm" onclick="document.getElementById('iletisim').scrollIntoView({behavior:'smooth'})">İletişime Geçin →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VİZYON -->
+<section class="vizyon" id="vizyon">
+    <div class="vizyon-inner">
+        <div class="vizyon-top reveal">
+            <div class="sec-eyebrow">Neden Biz?</div>
+            <h2 class="sec-h">Vizyonumuz & Değerlerimiz</h2>
+            <p class="sec-p">Kılıç Hukuk Bürosu, hukuki süreçleri yalnızca teknik bir takip faaliyeti olarak değil; müvekkilin hak ve beklentilerinin dikkatle değerlendirildiği bütüncül bir hizmet alanı olarak ele almaktadır.</p>
+        </div>
+        <div class="vizyon-quote reveal">
+            <p>"Hukuki çözüm; yalnızca yasaya değil, insana olan derin saygıyla başlar."</p>
+            <cite>— Kılıç Hukuk Bürosu</cite>
+        </div>
+        <div class="degerler-grid">
+            <div class="deger-kart reveal"><div class="deger-no">01</div><div class="deger-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h4>Titiz Hukuki İnceleme</h4><p>Her dosya, mevzuat, içtihat ve somut olayın özellikleri çerçevesinde değerlendirilir.</p></div>
+            <div class="deger-kart reveal"><div class="deger-no">02</div><div class="deger-ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><h4>Gizlilik</h4><p>Avukat-Müvekkil ilişkisinin gerektirdiği güven çerçevesinde belgelerin gizliliği titizlikle korunur.</p></div>
+            <div class="deger-kart reveal"><div class="deger-no">03</div><div class="deger-ico"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><h4>Şeffaf İletişim</h4><p>Müvekkiller, hukuki sürecin aşamaları hakkında açık ve düzenli şekilde bilgilendirilir.</p></div>
+            <div class="deger-kart reveal"><div class="deger-no">04</div><div class="deger-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><h4>İnsan Odaklı Yaklaşım</h4><p>Her hukuki süreçte dosyanın teknik yönü kadar müvekkilin beklentileri de dikkate alınır.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- AVUKAT -->
+<section class="avukat-sec" id="avukat">
+    <div class="avukat-inner">
+        <div class="avukat-header reveal">
+            <div class="sec-eyebrow" style="justify-content:center;">Kurucu Avukat</div>
+            <h2 class="sec-h w">Ekibimiz</h2>
+            <p>Kılıç Hukuk Bürosu, kurucu avukatının mesleki birikimi ve çalışma disiplini doğrultusunda müvekkillerine özenli, şeffaf ve stratejik hukuki destek sunmaktadır.</p>
+        </div>
+        <div class="avukat-kart reveal">
+            <div class="avukat-top">
+                <div class="av-avatar">KH</div>
+                <div>
+                    <div class="av-unvan">Kurucu Avukat</div>
+                    <div class="av-isim">Kılıç Hukuk Bürosu</div>
+                    <div class="av-baro">İstanbul Barosu · Emaar Square Rezidans, Üsküdar</div>
+                </div>
+            </div>
+            <div class="av-divider"></div>
+            <p>Kılıç Hukuk Bürosu, ceza hukuku, aile hukuku, iş hukuku ve gayrimenkul hukuku alanlarında çalışmalarını sürdürmektedir. Mesleki pratiğinde uyuşmazlıkların somut olayın özelliklerine uygun şekilde değerlendirilmesine, müvekkillerin süreç hakkında açık ve düzenli biçimde bilgilendirilmesine önem vermektedir.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MAKALELER -->
+<section class="makaleler" id="makaleler">
+    <div class="makaleler-inner">
+        <div class="makaleler-header reveal">
+            <div>
+                <div class="sec-eyebrow">Makaleler</div>
+                <h2 class="sec-h">Hukuki Bilgi Merkezi</h2>
+            </div>
+            <span class="tum-link" onclick="openModal('modal-makale1')">Tüm Makaleler →</span>
+        </div>
+        <div class="makaleler-grid">
+            <div class="makale-kart reveal" onclick="openModal('modal-makale1')">
+                <div class="makale-img"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600&q=80" alt="İş Hukuku" loading="lazy"><div class="makale-tag">⚖ İş Hukuku</div></div>
+                <div class="makale-body">
+                    <h3>Haksız İşten Çıkarmada Tazminat Hakları</h3>
+                    <p>İş sözleşmesi haksız feshedilen çalışanın kıdem, ihbar tazminatı ve işe iade davası hakları.</p>
+                    <div class="makale-meta"><span class="makale-tarih">5 Haziran 2026</span><span class="makale-sure">⏱ 8 dk</span><div class="makale-av"><div class="makale-av-ico">KH</div><span class="makale-av-isim">Kılıç Hukuk</span></div></div>
+                </div>
+            </div>
+            <div class="makale-kart reveal" onclick="openModal('modal-makale1')">
+                <div class="makale-img"><img src="https://images.unsplash.com/photo-1593115057322-e94b77572f20?w=600&q=80" alt="Ceza Hukuku" loading="lazy"><div class="makale-tag">⚖ Ceza Hukuku</div></div>
+                <div class="makale-body">
+                    <h3>Gözaltı ve Tutukluluk Sürecinde Haklarınız</h3>
+                    <p>Gözaltı, tutuklama, ifade verme ve duruşma süreçlerinde temel hukuki hakların korunması.</p>
+                    <div class="makale-meta"><span class="makale-tarih">28 Mayıs 2026</span><span class="makale-sure">⏱ 12 dk</span><div class="makale-av"><div class="makale-av-ico">KH</div><span class="makale-av-isim">Kılıç Hukuk</span></div></div>
+                </div>
+            </div>
+            <div class="makale-kart reveal" onclick="openModal('modal-makale1')">
+                <div class="makale-img"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Gayrimenkul" loading="lazy"><div class="makale-tag">⚖ Gayrimenkul</div></div>
+                <div class="makale-body">
+                    <h3>Kira Uyuşmazlıklarında Tahliye Süreci</h3>
+                    <p>Kiracı veya kiraya veren olarak kira bedelinin ödenmemesi ve tahliye davası süreçleri.</p>
+                    <div class="makale-meta"><span class="makale-tarih">20 Mayıs 2026</span><span class="makale-sure">⏱ 10 dk</span><div class="makale-av"><div class="makale-av-ico">KH</div><span class="makale-av-isim">Kılıç Hukuk</span></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+    <div class="cta-inner">
+        <div class="cta-left reveal">
+            <div class="eyebrow">Danışmanlık Randevusu</div>
+            <h2>Hukuki Desteğe Mi İhtiyacınız Var?</h2>
+            <p>Hukuki durumunuzu değerlendirmek için bizimle iletişime geçin. 7/24 WhatsApp hattımız aktif.</p>
+        </div>
+        <div class="cta-btns reveal">
+            <a href="https://wa.me/905464099333?text=Merhaba%2C%20randevu%20almak%20istiyorum." target="_blank" class="btn-wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp ile Ulaşın</a>
+            <a href="tel:05464099333" class="btn-call">📞 Hemen Arayın</a>
+        </div>
+    </div>
+</div>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+    <div class="iletisim">
+        <div class="iletisim-sol reveal">
+            <div class="sec-eyebrow">İletişim</div>
+            <h2>Randevu Oluşturun</h2>
+            <p>Her türlü soru ve görüşme için bizi arayın veya formu doldurun.</p>
+            <div class="c-item"><div class="c-ico">📍</div><div><div class="c-lbl">Adres</div><div class="c-val">Emaar Square Rezidans, Ünalan<br>Libadiye Cd. No:87/E<br>34700 Üsküdar / İstanbul</div></div></div>
+            <div class="c-item"><div class="c-ico">📞</div><div><div class="c-lbl">Telefon</div><div class="c-val"><a href="tel:05464099333">0546 409 93 33</a></div></div></div>
+            <div class="c-item"><div class="c-ico" style="background:#25D366;border-color:#25D366;"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div><div><div class="c-lbl">WhatsApp</div><div class="c-val"><a href="https://wa.me/905464099333" target="_blank">0546 409 93 33 — 7/24 Aktif</a></div></div></div>
+            <a href="https://wa.me/905464099333?text=Merhaba%2C%20randevu%20almak%20istiyorum." target="_blank" class="wa-btn-big"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp'tan Randevu Al</a>
+            <div class="saat-tablo">
+                <div class="saat-r"><span class="g">Pazartesi – Cuma</span><span class="s">09:00 – 18:00</span></div>
+                <div class="saat-r"><span class="g">Cumartesi – Pazar</span><span class="s">WhatsApp ile</span></div>
+                <div class="saat-r"><span class="g">WhatsApp</span><span class="s live"><span class="live-dot"></span>7/24 Aktif</span></div>
+            </div>
+        </div>
+        <div class="iletisim-sag reveal">
+            <h3>Bize Yazın</h3>
+            <div class="f-row">
+                <div class="f-g"><label>Ad</label><input type="text" placeholder="Adınız"></div>
+                <div class="f-g"><label>Soyad</label><input type="text" placeholder="Soyadınız"></div>
+            </div>
+            <div class="f-row">
+                <div class="f-g"><label>Telefon</label><input type="tel" placeholder="05XX XXX XX XX"></div>
+                <div class="f-g"><label>E-posta</label><input type="email" placeholder="email@ornek.com"></div>
+            </div>
+            <div class="f-g"><label>Hukuki Konu</label><select><option value="">Konu seçin...</option><option>Ceza Hukuku</option><option>Aile Hukuku</option><option>İş ve Sosyal Güvenlik</option><option>Gayrimenkul Hukuku</option><option>Ticaret Hukuku</option><option>Diğer</option></select></div>
+            <div class="f-g"><label>Mesajınız</label><textarea placeholder="Davanızla ilgili kısaca bilgi verin..."></textarea></div>
+            <button class="f-submit" onclick="alert('Mesajınız alındı! En kısa sürede sizinle iletişime geçeceğiz.')">Randevu Talep Et</button>
+            <p class="f-note">Bilgileriniz KVKK kapsamında gizli tutulur.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HARİTA -->
+<div class="harita"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.2!2d29.0413!3d41.0063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac9c74d02e8c7%3A0x0!2zVW5hbGFuLCDDnHNrw7xkYXIvxLBzdGFuYnVs!5e0!3m2!1str!2str!4v1" allowfullscreen="" loading="lazy"></iframe></div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="f-brand">
+            <div class="logo" style="pointer-events:none;"><div class="logo-icon" style="border-color:var(--gold);color:var(--gold);">⚖</div><div class="logo-text"><span class="l1">KILIÇ HUKUK</span><span class="l2">Avukatlık Bürosu</span></div></div>
+            <p>Kılıç Hukuk Bürosu, bireysel ve kurumsal müvekkillerine hukuki süreçlerin her aşamasında özenli, şeffaf ve stratejik hukuki destek sunmaktadır.</p>
+        </div>
+        <div class="f-col">
+            <h4>Çalışma Alanları</h4>
+            <a onclick="openModal('modal-ceza')">Ceza Hukuku</a>
+            <a onclick="openModal('modal-aile')">Aile Hukuku</a>
+            <a onclick="openModal('modal-is')">İş ve Sosyal Güvenlik</a>
+            <a onclick="openModal('modal-gayrimenkul')">Gayrimenkul Hukuku</a>
+            <a onclick="openModal('modal-ticaret')">Ticaret Hukuku</a>
+        </div>
+        <div class="f-col">
+            <h4>Hızlı Erişim</h4>
+            <a href="#">Ana Sayfa</a>
+            <a href="#vizyon">Hakkımızda</a>
+            <a href="#makaleler">Makaleler</a>
+            <a href="#iletisim">İletişim</a>
+        </div>
+        <div class="f-col">
+            <h4>İletişim</h4>
+            <a href="#">Emaar Square Rezidans, Ünalan, Libadiye Cd. No:87/E, Üsküdar/İstanbul</a>
+            <a href="tel:05464099333">0546 409 93 33</a>
+            <a href="https://wa.me/905464099333" target="_blank">WhatsApp: 7/24 Aktif</a>
+        </div>
+    </div>
+    <div class="f-bottom">
+        <p>© 2026 Kılıç Hukuk Bürosu. Tüm hakları saklıdır.</p>
+        <div class="f-yasal">
+            <a onclick="openModal('modal-gizlilik')">Gizlilik Politikası</a>
+            <a onclick="openModal('modal-kvkk')">KVKK Aydınlatma Metni</a>
+            <a onclick="openModal('modal-cerez')">Çerez Politikası</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function openModal(id) {
+        document.getElementById(id).classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.active').forEach(m => {
+                m.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+    });
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+</script>
+</body>
+</html>
